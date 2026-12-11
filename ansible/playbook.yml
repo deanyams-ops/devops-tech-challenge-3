@@ -1,0 +1,28 @@
+---
+- name: Configure web server and deploy Hello World
+  hosts: web
+  become: true
+
+  tasks:
+    - name: Update package cache
+      ansible.builtin.dnf:
+        update_cache: true
+
+    - name: Install Nginx
+      ansible.builtin.dnf:
+        name: nginx
+        state: present
+
+    - name: Start and enable Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Deploy Hello World webpage
+      ansible.builtin.copy:
+        src: templates/index.html
+        dest: /usr/share/nginx/html/index.html
+        owner: root
+        group: root
+        mode: '0644'
